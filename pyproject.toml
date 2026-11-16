@@ -1,10 +1,8 @@
 [project]
 name = "geko"
-version = "0.1.1"
+version = "0.1.2"
 description = "(Point-like) Photon Evolution Kernel Object"
-authors = [
-    {name = "Felix Hekhorn",email = "felix.a.hekhorn@jyu.fi"}
-]
+authors = [ {name = "The geko team"} ]
 license = {text = "GPL-3"}
 readme = "README.md"
 requires-python = ">=3.9,<3.13"
