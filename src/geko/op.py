@@ -271,6 +271,9 @@ def compute_one(
             for x in xgrid.raw:
                 # do the inversion
                 args = (lab, np.log(x), a1, a0, seg.nf, order_qcd, ev_op_iterations)
+                if x >= 1.0:
+                    vec.append(0.0)
+                    continue
                 res = quad(
                     quad_ker,
                     0.5,
