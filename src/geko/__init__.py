@@ -59,16 +59,18 @@ def combine_operator(
     """Combine all parts to a true operator."""
     recipes = build_recipes(ep, atlas)
     op = 0.0
-    # replace the path after j with geko
-    for j in range(len(recipes)):
-        # eko is (potentially) a list, but
-        eko_recipes = recipes[:j]
-        # geko is just one integral - the summation is happening right here
-        geko_recipe = recipes[j]
+    # eko paths are sorted by nf, e.g. [(µ0 -> mc, 3), (mc -> µ1, 4)]
+    # Here we take each element and need to evolve it then up afterwards
+    for j, geko_recipe in enumerate(recipes):
+        # eko is (potentially) a list,
+        eko_recipes = recipes[j + 1 :]
+        # but geko is just one integral and
         part_path = path / PARTSDIR / (encode(geko_recipe) + OPERATOR_EXT)
         geko_op = np.load(part_path)
-        # ekos are multiplied from the right!
-        for eko_recipe in reversed(eko_recipes):
+        # the summation is happening right here.
+        # ekos are multiplied from the right, since the point-like acts like a PDF
+        # Note the sorting of ekos - see also eko.runner.operators.join
+        for eko_recipe in eko_recipes:
             geko_op = np.einsum("akbj,bj->ak", ekop.parts[eko_recipe].operator, geko_op)
         op += geko_op
     head = Target.from_ep(ep)
