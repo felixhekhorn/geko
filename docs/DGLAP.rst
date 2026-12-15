@@ -75,7 +75,7 @@ In practice it works like this:
 - define the interval ranges :math:`\{\Delta a_s^k = a_s^{k+1} - a_s^k, k = 0\ldots M-1\}`
 - start the iteration: :math:`\tilde{\mathbf g}^0 = \frac{\Delta a_s^0}{2} \tilde {\mathbf E}(a_s^1 \leftarrow a_s^0) \frac{-\tilde{\mathbf k}(a_s^0)}{\beta(a_s^0)}`
 - iterate :math:`k = 1 \ldots M-1`: :math:`\tilde{\mathbf g}^k = \tilde {\mathbf E}(a_s^{k+1} \leftarrow a_s^k)\left(\frac{\Delta a_s^{k} + \Delta a_s^{k-1}}{2} \frac{-\tilde{\mathbf k}(a_s^k)}{\beta(a_s^k)} + \tilde{\mathbf g}^{k-1}\right)`
-- close the iteration: :math:`\tilde{\mathbf g}^M = \frac{\Delta a_s^{M-1}}{2} \frac{-\tilde{\mathbf k}(a_s^0)}{\beta(a_s^0)}`
+- close the iteration: :math:`\tilde{\mathbf g}^M = \tilde{\mathbf g}^{M-1} + \frac{\Delta a_s^{M-1}}{2} \frac{-\tilde{\mathbf k}(a_s^0)}{\beta(a_s^0)}`
 - identify the final result: :math:`\tilde{\mathbf f}^\gamma_{inhom}(a_s) = \tilde{\mathbf g}^M`
 
 All (partial) |EKO| s :math:`\tilde {\mathbf E}(a_s^{k+1} \leftarrow a_s^k)` are evaluated using the strategy outlined
