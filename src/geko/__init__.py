@@ -18,7 +18,7 @@ from ekobox.apply import apply_pdf
 
 from .op import compute_one
 
-__version__ = "0.1.1"
+__version__ = "0.1.3"
 
 THEORYFILE = "theory.json"
 OPERATORFILE = "operator.json"
