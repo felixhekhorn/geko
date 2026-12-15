@@ -159,6 +159,7 @@ def singlet_iterate(
         )[0]
         @ np.dot(k.T, as0_pow).T
         / (beta @ as0_pow)
+        / a0**2
         * iter_distance[0]
     )
     # now iterate, but the last
