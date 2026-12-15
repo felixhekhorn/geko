@@ -228,7 +228,8 @@ def plot(
                 if lab is not None:
                     ax.legend(frameon=False, prop={"size": 9})
             title = (
-                pid.replace("S", "\\Sigma")
+                "$"
+                + pid.replace("S", "\\Sigma")
                 + "^\\gamma \\, "
                 + ("\\mathrm{N}" * pto)
                 + "\\mathrm{LO}$"
