@@ -123,6 +123,6 @@ def test_compute_one(tmp_path, monkeypatch):
     compute_one(x, FakeNonConstCoupling(), Evolution(10, 100, 6), target, 1, 10)
     ones = np.load(target)
     expected = [0.0] + [1.0 / 3.0, 1.0 / 12.0] * 3 + [2.5] + [1.0 / 12.0, 1.0 / 3.0] * 3
-    np.testing.assert_allclose(
-        ones, np.array(expected * 3).reshape(3, 14).T, rtol=2e-6, atol=5e-6
-    )
+    # at x=1, op=0
+    full_expected = [expected, expected, np.zeros_like(expected)]
+    np.testing.assert_allclose(ones, np.array(full_expected).T, rtol=2e-6, atol=5e-6)
