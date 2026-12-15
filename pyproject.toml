@@ -1,6 +1,6 @@
 [project]
 name = "geko"
-version = "0.1.2"
+version = "0.1.3"
 description = "(Point-like) Photon Evolution Kernel Object"
 authors = [ {name = "The geko team"} ]
 license = {text = "GPL-3"}
